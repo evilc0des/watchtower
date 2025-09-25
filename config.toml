@@ -1,0 +1,38 @@
+# Rolling window for z-scores (trading days)
+zscore_lookback = 252
+min_history_days = 180  # minimum to compute reliable z-scores
+
+# Weights for GoldBiasScore; signs matter!
+# Convention: positive score = bullish for gold
+[weights]
+DXY       = -0.25   # stronger USD -> bearish gold
+REAL10Y   = -0.35   # higher real yield -> bearish gold
+UST2Y     = -0.20   # higher short rates -> bearish gold
+VIX       =  0.20   # risk-off -> bullish gold
+
+# Regime thresholds
+[regimes]
+bullish_strong = 0.8
+bullish_mild   = 0.3
+bearish_mild   = -0.3
+bearish_strong = -0.8
+
+# Data sources (primary + fallback)
+[sources]
+# FRED series (daily):
+#   REAL10Y: DFII10 (10Y TIPS yield)
+#   UST2Y:   DGS2   (2Y UST)
+#   VIX:     VIXCLS (CBOE VIX)
+# DXY is not on FRED; we’ll use Yahoo ^DXY (or DTWEXBGS as broad USD proxy if you prefer).
+fred_REAL10Y = "DFII10"
+fred_UST2Y   = "DGS2"
+fred_VIX     = "VIXCLS"
+
+# Yahoo tickers:
+yahoo_DXY = "^DXY"
+yahoo_VIX = "^VIX"
+
+# Output filenames
+[output]
+json_file = "out/gold_bias.json"
+csv_features = "data/features_daily.csv"
